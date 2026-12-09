@@ -20,6 +20,7 @@ from src.weather_cache import fetch_precipitation_cached, fetched_label
 from src.formatting import fmt_eur, fmt_num, fmt_pct
 from src.cities import CITY_CHOICES
 from src.bias_correction import find_calibration, correct_dataframe
+from src.style import apply_style, masthead
 
 st.set_page_config(
     page_title="Assurance Risque Météorologique | IMAFA",
@@ -64,29 +65,20 @@ def require_location(coords, city_name: str):
     return coords
 
 
-# En-tête principal
-# Indicateurs lisibles à toutes les largeurs : sans ce style, Streamlit tronque les montants
-# (« 12 478,… ») dès que la colonne est étroite (tablette, petite fenêtre avec barre latérale ouverte).
-st.markdown("""
-<style>
-[data-testid="stMetricValue"] { font-size: clamp(1.3rem, 0.9rem + 1.3vw, 2.25rem); }
-[data-testid="stMetricValue"] div,
-[data-testid="stMetricLabel"] div,
-[data-testid="stMetricLabel"] p {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.title("Logiciel d'Assurance de Risque Météorologique")
-st.caption("IMAFA 2026-2027 — Modélisation Actuarielle, Pricing & Analyse Rétrospective | Enseignant : Marius AKRE")
+# En-tête principal (charte graphique : src/style.py et .streamlit/config.toml)
+apply_style()
+masthead(
+    "Assurance pluie pour commerçants",
+    "Logiciel d'assurance de risque météorologique · IMAFA 2026-2027",
+    "Enseignant : Marius AKRE",
+    "Une prime calculée sur la pluie réellement tombée ces dernières années, un devis prêt à signer, "
+    "et le rejeu du contrat sur les années passées pour voir s'il aurait valu la peine.",
+)
 
 # ---------------------------------------------------------------------------
 # Barre latérale : profil du client et paramètres actuariels (communs aux deux onglets)
 # ---------------------------------------------------------------------------
-st.sidebar.header("Profil & Souscription")
+st.sidebar.header("Profil & souscription")
 city = st.sidebar.selectbox(
     "Ville du commerce",
     options=CITY_CHOICES,
@@ -111,16 +103,16 @@ elif location_error:
 else:
     st.sidebar.error(f"Ville « {city} » introuvable.")
 
-ca_max = st.sidebar.number_input("Chiffre d'Affaires Max Journalier (€)", min_value=100.0, value=1000.0, step=50.0)
+ca_max = st.sidebar.number_input("Chiffre d'affaires max. journalier (€)", min_value=100.0, value=1000.0, step=50.0)
 cf = st.sidebar.number_input(
-    "Coûts Fixes Journaliers (€)",
+    "Coûts fixes journaliers (€)",
     min_value=10.0,
     max_value=ca_max - 1.0,
     value=min(400.0, ca_max - 1.0),
     step=20.0,
     help="Doivent rester inférieurs au chiffre d'affaires maximum (CA > Cf).",
 )
-pl_pivot = st.sidebar.number_input("Niveau de Pluie Pivot (mm)", min_value=1.0, value=10.0, step=0.5)
+pl_pivot = st.sidebar.number_input("Niveau de pluie pivot (mm)", min_value=1.0, value=10.0, step=0.5)
 sub_date = st.sidebar.date_input("Date de souscription", value=date.today(), min_value=date.today())
 closed_days = st.sidebar.multiselect(
     "Jours de fermeture hebdomadaire",
@@ -195,16 +187,16 @@ params_key = (
 )
 
 tab_pricing, tab_retro, tab_guide = st.tabs([
-    "Tarification & Devis (Prospective)",
-    "Analyse Rétrospective (R&D)",
-    "Guide d'Utilisation"
+    "Tarification & devis",
+    "Analyse rétrospective",
+    "Guide"
 ])
 
 # ---------------------------------------------------------------------------
 # ONGLET 1 : PRICING & DEVIS
 # ---------------------------------------------------------------------------
 with tab_pricing:
-    st.subheader("I. Tarification de l'Assurance (Approche Prospective)")
+    st.subheader("Tarification du contrat")
     st.write(
         "Calcul de la prime annuelle pure et commerciale à partir de l'historique météorologique réel, "
         "récupéré au moment du calcul. Les paramètres se règlent dans la barre latérale."
@@ -286,7 +278,7 @@ with tab_pricing:
             f"{fmt_num(safety_beta)} × {fmt_eur(res['std_indemnity'])}) / (1 − {fmt_pct(expense_rate)})."
         )
 
-        st.subheader("II. Devis Commercial")
+        st.subheader("Devis")
         c1, c2 = st.columns(2)
         client_name = c1.text_input("Nom et prénom du client", placeholder="ex. Marie Dupont")
         company_name = c2.text_input("Raison sociale du commerce", placeholder="ex. SARL Les Glaces du Port")
@@ -311,7 +303,7 @@ with tab_pricing:
 # ONGLET 2 : ANALYSE RÉTROSPECTIVE
 # ---------------------------------------------------------------------------
 with tab_retro:
-    st.subheader("III. Analyse Rétrospective de l'Impact de l'Assurance (Backtesting)")
+    st.subheader("Analyse rétrospective")
     st.write(
         "Pour une année passée *a*, le logiciel calcule la prime qu'il aurait proposée au 1er janvier de *a* "
         f"(avec les {hist_years} années précédentes uniquement, β = {fmt_num(safety_beta)}, frais {fmt_pct(expense_rate)}), "
@@ -405,8 +397,8 @@ with tab_retro:
                 f"({fmt_eur(analysis['pertes_evitees'], 0)}) : écart de **{fmt_eur(analysis['gain_net_client'], 0)}** pour le client."
             )
 
-        st.plotly_chart(plot_retrospective_comparison(analysis, a), width="stretch")
-        st.plotly_chart(plot_cumulative_results(analysis["details_journaliers"], a), width="stretch")
+        st.plotly_chart(plot_retrospective_comparison(analysis, a), width="stretch", theme=None)
+        st.plotly_chart(plot_cumulative_results(analysis["details_journaliers"], a), width="stretch", theme=None)
 
     # --- B. Plusieurs années ---
     st.divider()
@@ -466,10 +458,10 @@ with tab_retro:
         k4.metric("Total des primes", fmt_eur(summary["total_premiums"], 0))
         k5.metric("Total des indemnités", fmt_eur(summary["total_indemnities"], 0))
 
-        st.plotly_chart(plot_multi_year_backtest(table), width="stretch")
+        st.plotly_chart(plot_multi_year_backtest(table), width="stretch", theme=None)
         st.caption("Barres vertes : années où les indemnités ont dépassé la prime (assurance favorable au client).")
 
-        st.plotly_chart(plot_results_with_without_insurance(table), width="stretch")
+        st.plotly_chart(plot_results_with_without_insurance(table), width="stretch", theme=None)
         st.caption(
             "Zone verte : années où le résultat assuré, net de la prime, dépasse le résultat sans assurance. "
             f"En moyenne : {fmt_eur(table['r_nass'].mean(), 0)} sans assurance, {fmt_eur(table['r_net'].mean(), 0)} avec. "
@@ -492,7 +484,7 @@ with tab_retro:
 # ONGLET 3 : GUIDE
 # ---------------------------------------------------------------------------
 with tab_guide:
-    st.subheader("Guide Utilisateur & Documentation Modélisation")
+    st.subheader("Guide et modèle")
     st.markdown("""
     ### Modèle mathématique
     Pour chaque jour $t$ :

@@ -1,0 +1,31 @@
+# Charte graphique « bulletin météo » : papier crème, encre bleu nuit, accent bleu pluie.
+# Les mêmes couleurs sont reprises dans src/style.py (CSS) et src/visualisations.py (graphiques).
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#14213D"
+backgroundColor = "#F6F3EC"
+secondaryBackgroundColor = "#ECE6D8"
+textColor = "#14213D"
+linkColor = "#2F6690"
+borderColor = "#D9D1BF"
+showWidgetBorder = true
+baseRadius = "small"
+buttonRadius = "small"
+
+redColor = "#A63A2B"
+orangeColor = "#B87333"
+yellowColor = "#A8842C"
+greenColor = "#4F772D"
+blueColor = "#2F6690"
+
+font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap, serif"
+codeFont = "IBM Plex Mono:https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, monospace"
+metricValueFontWeight = 500
+
+[theme.sidebar]
+backgroundColor = "#ECE6D8"

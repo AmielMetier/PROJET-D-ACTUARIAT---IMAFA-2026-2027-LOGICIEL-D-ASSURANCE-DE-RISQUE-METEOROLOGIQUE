@@ -110,6 +110,7 @@ Pour une année passée $a$, la prime $P_a$ est calculée **a priori**, comme au
 │   ├── pdf_generator.py   # Devis au format PDF (ReportLab)
 │   ├── backtesting.py     # Analyse rétrospective sur une ou plusieurs années
 │   ├── visualisations.py  # Graphiques interactifs (Plotly)
+│   ├── style.py           # Charte graphique de l'interface (polices, couleurs, en-tête)
 │   └── formatting.py      # Montants au format français
 ├── app.py                 # Interface Web & Mobile complète (Streamlit)
 ├── notebooks/
