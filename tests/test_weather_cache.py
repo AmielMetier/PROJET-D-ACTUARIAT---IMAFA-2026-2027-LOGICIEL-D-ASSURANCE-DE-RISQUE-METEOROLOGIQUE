@@ -57,9 +57,9 @@ def test_errors_are_never_cached(monkeypatch):
 def test_cache_expires_after_a_few_hours():
     ttl = weather_cache.fetch_precipitation_cached._info.ttl
     seconds = ttl.total_seconds() if hasattr(ttl, "total_seconds") else ttl
-    assert seconds == weather_cache.CACHE_TTL_HOURS * 3600 == 6 * 3600
+    assert seconds == weather_cache.CACHE_TTL_HOURS * 3600 == 12 * 3600
 
 
 def test_fetched_label_is_readable():
     label = weather_cache.fetched_label(datetime(2026, 11, 16, 14, 5, tzinfo=weather_cache.PARIS))
-    assert label == "Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 6 h en cache)."
+    assert label == "Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 12 h en cache)."
