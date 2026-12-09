@@ -116,3 +116,50 @@ def plot_multi_year_backtest(table: pd.DataFrame) -> go.Figure:
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
     )
     return fig
+
+
+def plot_results_with_without_insurance(table: pd.DataFrame) -> go.Figure:
+    """
+    Vue d'ensemble sur plusieurs années : résultat annuel sans assurance (R_nass) et avec assurance,
+    net de la prime payée (R_ass − P_a). La zone entre les courbes est verte les années où
+    l'assurance a amélioré le résultat, grise sinon.
+    """
+    years = table["annee"].tolist()
+    r_nass = table["r_nass"].tolist()
+    r_net = table["r_net"].tolist()
+    fig = go.Figure()
+
+    # Zone entre les deux courbes, année par année (verte si l'assurance a été favorable)
+    for i in range(len(years) - 1):
+        favorable = (r_net[i] + r_net[i + 1]) > (r_nass[i] + r_nass[i + 1])
+        fig.add_trace(go.Scatter(
+            x=[years[i], years[i + 1], years[i + 1], years[i]],
+            y=[r_nass[i], r_nass[i + 1], r_net[i + 1], r_net[i]],
+            fill="toself", mode="none", hoverinfo="skip", showlegend=False,
+            fillcolor="rgba(0, 204, 150, 0.18)" if favorable else "rgba(176, 190, 197, 0.25)",
+        ))
+
+    diff = [fmt_eur(n - s, 0) for n, s in zip(r_net, r_nass)]
+    fig.add_trace(go.Scatter(
+        x=years, y=r_nass, name="Sans assurance (R_nass)", mode="lines+markers",
+        line=dict(color="#EF553B", width=2.5, dash="dash"),
+        customdata=[fmt_eur(v, 0) for v in r_nass],
+        hovertemplate="%{customdata}<extra>Sans assurance</extra>",
+    ))
+    fig.add_trace(go.Scatter(
+        x=years, y=r_net, name="Avec assurance, net de la prime (R_ass − P)", mode="lines+markers",
+        line=dict(color="#00CC96", width=2.5),
+        customdata=list(zip([fmt_eur(v, 0) for v in r_net], diff)),
+        hovertemplate="%{customdata[0]} (écart : %{customdata[1]})<extra>Avec assurance</extra>",
+    ))
+    fig.update_layout(
+        title="Résultat annuel du commerce : sans assurance et avec assurance",
+        xaxis_title="Année",
+        yaxis_title="Résultat annuel (€)",
+        template="plotly_white",
+        separators=", ",  # virgule décimale, espace pour les milliers
+        hovermode="x unified",
+        height=450,
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+    )
+    return fig

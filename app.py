@@ -10,7 +10,10 @@ import pandas as pd
 from src.simulation import ClientProfile, WEEKDAYS_FR, open_days_count
 from src.pricing import price_contract_historical, split_into_coverage_periods, coverage_end
 from src.backtesting import run_retrospective_analysis, run_multi_year_backtest
-from src.visualisations import plot_retrospective_comparison, plot_cumulative_results, plot_multi_year_backtest
+from src.visualisations import (
+    plot_retrospective_comparison, plot_cumulative_results, plot_multi_year_backtest,
+    plot_results_with_without_insurance,
+)
 from src.pdf_generator import generate_devis_pdf, make_quote_ref
 from src.weather_api import get_coordinates, WeatherAPIError
 from src.weather_cache import fetch_precipitation_cached, fetched_label
@@ -465,6 +468,15 @@ with tab_retro:
 
         st.plotly_chart(plot_multi_year_backtest(table), width="stretch")
         st.caption("Barres vertes : années où les indemnités ont dépassé la prime (assurance favorable au client).")
+
+        st.plotly_chart(plot_results_with_without_insurance(table), width="stretch")
+        st.caption(
+            "Zone verte : années où le résultat assuré, net de la prime, dépasse le résultat sans assurance. "
+            f"En moyenne : {fmt_eur(table['r_nass'].mean(), 0)} sans assurance, {fmt_eur(table['r_net'].mean(), 0)} avec. "
+            f"Pire année : {fmt_eur(table['r_nass'].min(), 0)} sans assurance, {fmt_eur(table['r_net'].min(), 0)} avec. "
+            f"Écart-type du résultat : {fmt_eur(table['r_nass'].std(), 0)} sans assurance, "
+            f"{fmt_eur(table['r_net'].std(), 0)} avec."
+        )
         with st.expander("Détail année par année"):
             shown = pd.DataFrame({
                 "Année": table["annee"].astype(str),

@@ -112,7 +112,8 @@ Plus bas, la rubrique **Paramètres actuariels** sert aux deux onglets de calcul
    - le **ratio sinistres / primes (S/P)** : indemnités versées divisées par primes encaissées. Sous 100 %, le produit est rentable pour l'assureur ;
    - la **part des années favorables** au client (indemnités supérieures à la prime) ;
    - le gain cumulé du client, les totaux de primes et d'indemnités ;
-   - un graphique prime contre indemnités année par année, et le tableau détaillé.
+   - un graphique prime contre indemnités année par année, et le tableau détaillé ;
+   - un graphique de **vue d'ensemble** avec deux courbes : le résultat annuel **sans assurance** ($R_{nass}$) et **avec assurance, net de la prime** ($R_{ass} - P_a$). La zone entre les courbes est verte les années où l'assurance a amélioré le résultat. Sous le graphique, le logiciel compare la moyenne, la pire année et l'écart-type des deux résultats. À Nice sur 2001-2025, l'assurance coûte en moyenne 2 802 € par an (180 875 € contre 178 073 €), mais relève la pire année de 161 738 € à 164 037 € et réduit l'écart-type du résultat d'un tiers (10 542 € contre 7 052 €) : **le client paie pour un résultat plus stable**. Pour une vue sur 15 à 20 ans, réduisez la plage d'années.
 
 <p align="center"><img src="../report/figures/capture_retrospective_plusieurs_annees.png" alt="Analyse rétrospective sur plusieurs années" width="88%"></p>
 <p align="center"><em>Figure 5 — Analyse sur 2001-2025 : ratio sinistres / primes, années favorables au client (en vert).</em></p>
