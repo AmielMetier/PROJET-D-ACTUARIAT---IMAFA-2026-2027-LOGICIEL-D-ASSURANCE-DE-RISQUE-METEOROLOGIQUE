@@ -127,8 +127,8 @@ Pour une année passée $a$, la prime $P_a$ est calculée **a priori**, comme au
 │   └── calibrer_correction.py   # Calcule les tables de correction des villes du menu
 ├── report/figures/        # Captures d'écran, QR code et figures
 ├── PROJET-ACTUARIAT- LOGICIEL D ASSURANCE DE RISQUE METEOROLOGIQUE.pdf # Sujet officiel
-├── requirements.txt       # Dépendances de l'application (versions figées)
-├── requirements-dev.txt   # Outils en plus : notebook, figures, guide PDF
+├── requirements.txt       # Toutes les dépendances : application, tests, notebook (versions figées)
+├── requirements-dev.txt   # Outils de l'équipe : régénération du guide PDF
 └── README.md
 ```
 
@@ -163,9 +163,8 @@ L'application s'ouvre à l'adresse `http://localhost:8501` (la version en ligne,
 - le guide d'utilisation intégré.
 
 ### Lancement des Notebooks
-Le notebook et les scripts d'analyse demandent quelques outils de plus (JupyterLab, Matplotlib) :
+Le notebook s'ouvre avec JupyterLab, déjà installé par `requirements.txt` :
 ```bash
-pip install -r requirements-dev.txt
 jupyter lab notebooks/01_tarification_et_analyse_retrospective.ipynb
 ```
 
