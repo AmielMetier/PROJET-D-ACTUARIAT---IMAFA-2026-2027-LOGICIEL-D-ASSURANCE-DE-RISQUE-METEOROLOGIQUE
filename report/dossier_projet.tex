@@ -419,19 +419,20 @@ src/weather\_api.py & Géocodage et pluie Open-Meteo (nouvelles tentatives, erre
 src/bias\_correction.py & Correction par quantiles, calée sur les stations\\
 src/pdf\_generator.py & Devis PDF\\
 src/visualisations.py & Graphiques Plotly\\
+src/style.py & Charte graphique de l'interface\\
 src/formatting.py & Montants au format français\\
 src/cities.py & Villes du menu déroulant\\
 data/calibration\_stations.json & Tables de correction des 25 villes calées\\
 notebooks/ & Démonstration pas à pas, exécutée, avec ses graphiques\\
 scripts/ & Calage de la correction, comparaison avec la station, génération du guide PDF\\
-tests/ & 32 tests automatiques, hors connexion\\
+tests/ & 44 tests automatiques, hors connexion\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{Qualité et robustesse}
 \begin{itemize}
-  \item \textbf{32 tests automatiques} (\texttt{python -m pytest tests/}), dont l'exemple chiffré du sujet reproduit
+  \item \textbf{44 tests automatiques} (\texttt{python -m pytest tests/}), dont l'exemple chiffré du sujet reproduit
         exactement et un test sur la vraie pluie de Nice 1998, sans connexion.
   \item En cas de panne de l'API météo, 3 tentatives puis un message clair au lieu d'un plantage.
   \item Les résultats restent affichés tant que les paramètres ne changent pas ; sinon, un message invite à relancer.
