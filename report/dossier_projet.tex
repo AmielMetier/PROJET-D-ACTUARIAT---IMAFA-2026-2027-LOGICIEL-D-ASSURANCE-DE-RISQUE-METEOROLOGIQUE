@@ -149,7 +149,7 @@ retirés ($-14\,\%$), car l'effet dépend de la pluie tombée ces jours-là dans
 
 \subsection{La source : Open-Meteo et la réanalyse ERA5}
 Les pluies journalières sont téléchargées \textbf{au moment de chaque calcul} depuis l'API gratuite Open-Meteo, sans clé.
-C'est ce qui répond au critère « temps réel ». Chaque série est ensuite gardée \textbf{6 heures en mémoire} : l'archive n'est mise à jour qu'une fois par jour, les années passées ne changent plus, et ce cache accélère les calculs tout en protégeant l'application de la limite de requêtes du service gratuit. L'heure de récupération est affichée sous chaque résultat. La ville est d'abord géocodée (recherche en France d'abord, puis dans le
+C'est ce qui répond au critère « temps réel ». Chaque série est ensuite gardée \textbf{12 heures en mémoire} : l'archive n'est mise à jour qu'une fois par jour, les années passées ne changent plus, et ce cache accélère les calculs tout en protégeant l'application de la limite de requêtes du service gratuit. L'heure de récupération est affichée sous chaque résultat. La ville est d'abord géocodée (recherche en France d'abord, puis dans le
 monde ; en cas d'homonymes, la commune la plus peuplée est retenue).
 
 Ces données viennent de la \textbf{réanalyse ERA5} du centre européen ECMWF : ce sont des valeurs \emph{calculées} sur un

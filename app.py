@@ -509,7 +509,7 @@ with tab_guide:
        antérieures), ou une plage d'années (ratio sinistres / primes, part des années favorables).
 
     ### Source météo et limites
-    Les précipitations sont téléchargées au moment du calcul puis gardées 6 heures en mémoire (l'archive n'est mise
+    Les précipitations sont téléchargées au moment du calcul puis gardées 12 heures en mémoire (l'archive n'est mise
     à jour qu'une fois par jour) ; l'heure de récupération est indiquée sous chaque résultat.
 
     Elles viennent d'Open-Meteo, qui s'appuie sur les **réanalyses ERA5 / ERA5-Land** : des valeurs

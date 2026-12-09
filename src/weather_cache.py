@@ -22,7 +22,7 @@ import streamlit as st
 
 from .weather_api import fetch_historical_precipitation
 
-CACHE_TTL_HOURS = 6
+CACHE_TTL_HOURS = 12
 PARIS = ZoneInfo("Europe/Paris")
 
 
@@ -35,6 +35,6 @@ def fetch_precipitation_cached(latitude: float, longitude: float,
 
 
 def fetched_label(fetched_at: datetime) -> str:
-    """« Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 6 h en cache). »"""
+    """« Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 12 h en cache). »"""
     return (f"Données météo récupérées le {fetched_at:%d/%m/%Y} à {fetched_at:%H} h {fetched_at:%M} "
             f"(gardées {CACHE_TTL_HOURS} h en cache).")
