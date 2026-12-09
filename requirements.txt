@@ -1,4 +1,11 @@
-# Versions figées pour l'application et les tests (Python 3.11).
+# Toutes les bibliothèques nécessaires au projet, en une seule commande :
+#     pip install -r requirements.txt
+# Python 3.11 ou plus récent. Versions figées pour obtenir les mêmes résultats que nous.
+#
+# Ensuite :
+#     streamlit run app.py          -> application web
+#     python -m pytest tests/       -> tests automatiques
+#     jupyter lab                   -> notebook (dossier notebooks/)
 
 # Interface Web & Visualisations
 streamlit==1.61.1
@@ -11,9 +18,17 @@ numpy==2.3.5
 # Requêtes API Météo (Temps réel & Historique)
 requests==2.32.5
 
+# Fuseau horaire Europe/Paris (indispensable sous Windows, qui n'a pas de base de fuseaux)
+tzdata==2025.2
+
 # Génération de Devis PDF
 reportlab==5.1.0
 
-# Tests (pypdf sert uniquement à relire le devis dans les tests)
+# Tests (pypdf sert à relire le devis dans les tests)
 pytest==9.1.1
 pypdf==7.0.0
+
+# Notebook et figures (notebooks/, scripts/comparaison_station.py)
+jupyterlab==4.6.6
+ipykernel==6.30.1
+matplotlib==3.10.7
