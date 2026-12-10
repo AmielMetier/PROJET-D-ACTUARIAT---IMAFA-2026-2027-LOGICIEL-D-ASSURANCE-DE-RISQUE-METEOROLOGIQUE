@@ -43,6 +43,15 @@ Analyse rétrospective sur plusieurs années : ratio sinistres / primes, et ann�
 - Lucas Diguet
 - Gabriel Ferré
 
+### Répartition du travail
+- Amiel Metier et Tahitoa Senis : base du projet (modèle du commerçant, calcul des indemnités, tarification et analyse rétrospective). Amiel s'est ensuite occupé des finitions : relecture, cohérence entre le code, le README et le guide, corrections avant le rendu.
+- Tahitoa Senis : toute l'application Streamlit et sa mise en ligne.
+- Nicolas Muratore : backtests sur 2001-2025, choix de β et de la longueur d'historique, étude de la VaR 95 % et de ses limites.
+- Lucas Diguet : données météo et correction de la pluie par les stations au sol (calibration, comparaison avec les relevés).
+- Gabriel Ferré : notebook, tests, exemple de Nice en 1998 et rédaction du guide utilisateur.
+
+On s'est aidés d'une IA pour la partie graphique (mise en forme de l'application, graphiques) et pour la génération du devis en PDF. Ce n'était pas le cœur du sujet ; le modèle, la tarification et l'analyse ont été faits par l'équipe.
+
 ---
 
 ## Présentation du projet
