@@ -189,6 +189,8 @@ Ce qu'on en tire :
 - Au-delà, la prime ne gagne presque plus en stabilité mais suit moins bien le climat : à Brest, la sous-estimation passe de 12 % (15 ans) à 15 % (30 ans).
 - 15 et 20 ans sont proches (12,6 contre 13,0 %). On a gardé 15 ans pour mieux suivre l'évolution du climat. Le test porte sur trois villes et 25 années : il justifie le choix, sans le prouver en général.
 
+Limite commune aux deux tests : $\beta$ et $N$ ont été choisis sur 2001-2025, c'est-à-dire sur les années qui servent aussi à les juger, donc les résultats sont probablement un peu optimistes. Pour une validation propre, il faudrait choisir $\beta$ et $N$ sur une période plus ancienne (par exemple 1971-2000), puis les tester sur 2001-2025.
+
 #### Fragilité de la VaR 95 %
 La VaR 95 % (montant d'indemnités dépassé une année sur vingt) est affichée, mais on ne peut pas trop s'y fier avec 15 années d'historique :
 - avec 15 valeurs, le 95e centile s'obtient par interpolation entre la 14e et la 15e valeur classées, donc entre les deux plus fortes années de l'échantillon. Il dépend presque entièrement de deux observations ;
