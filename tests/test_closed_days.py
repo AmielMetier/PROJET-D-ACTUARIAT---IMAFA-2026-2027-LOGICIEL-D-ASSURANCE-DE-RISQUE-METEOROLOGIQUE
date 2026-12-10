@@ -19,7 +19,7 @@ def rainy_year(start="2025-01-06", days=365, rain=12.0):
 
 def test_closed_day_has_no_revenue_cost_or_indemnity():
     sim = simulate_year(rainy_year(), profile(closed=(6,)))
-    sundays = sim.index.dayofweek == 6
+    sundays = sim.index.day_of_week == 6
     assert sim.loc[sundays, ["ca_pl", "r_nass", "indemnity", "r_ass_brut"]].abs().sum().sum() == 0
     assert (sim.loc[~sundays, "indemnity"] == 400.0).all()
     assert sim["open"].sum() == (~sundays).sum()

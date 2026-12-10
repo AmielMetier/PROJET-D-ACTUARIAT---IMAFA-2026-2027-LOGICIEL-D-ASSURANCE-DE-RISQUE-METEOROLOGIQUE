@@ -375,6 +375,12 @@ with tab_retro:
         st.caption(
             f"Prime pure {fmt_eur(retro['pricing']['pure_premium'])} sur {retro['n_prior']} années d'historique."
         )
+        if retro["n_prior"] < hist_years:
+            st.warning(
+                f"Prime estimée sur {retro['n_prior']} années d'historique seulement (sur {hist_years} demandées) : "
+                f"les archives météo commencent en {FIRST_ARCHIVE_YEAR}. Ce tarif est peu fiable, "
+                f"choisissez de préférence une année à partir de {FIRST_ARCHIVE_YEAR + hist_years}."
+            )
 
         r1, r2 = st.columns(2)
         r1.metric("Résultat non assuré (R_nass)", fmt_eur(analysis["r_nass"]))
@@ -447,6 +453,13 @@ with tab_retro:
         summary, table = multi["backtest"]["summary"], multi["backtest"]["table"]
         st.caption(f"Point de grille météo : {multi['station']} — {summary['n_years']} années rejouées. "
                    f"{multi['correction']} {multi['fetched']}")
+        short_history = table[table["annees_historique"] < hist_years]
+        if not short_history.empty:
+            st.warning(
+                f"{len(short_history)} année(s) tarifée(s) avec moins de {hist_years} années d'historique "
+                f"(jusqu'à {int(short_history['annee'].max())}) : les archives météo commencent en {FIRST_ARCHIVE_YEAR}. "
+                f"Leurs primes sont peu fiables."
+            )
         k1, k2, k3 = st.columns(3)
         k1.metric("Ratio sinistres / primes (S/P)", fmt_pct(summary["loss_ratio"]),
                   help="Indemnités versées / primes encaissées sur la période. Sous 100 %, le produit est rentable pour l'assureur.")
