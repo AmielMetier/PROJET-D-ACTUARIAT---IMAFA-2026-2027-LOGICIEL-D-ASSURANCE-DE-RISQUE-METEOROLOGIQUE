@@ -63,7 +63,9 @@ La barre latérale contient le profil du commerçant :
 - Coûts fixes journaliers ($Cf$) : les frais qu'on paie tous les jours quoi qu'il arrive. Le champ est limité à $CA - 1$ € pour respecter $CA > Cf$.
 - Niveau de pluie pivot ($\bar{pl}$) : la pluie journalière, en millimètres, à partir de laquelle l'activité s'arrête ($CA = 0$).
 - Date de souscription : aujourd'hui ou plus tard.
-- Jours de fermeture hebdomadaire (facultatif, ouvert 7 jours sur 7 par défaut) : un jour de fermeture ne fait ni chiffre d'affaires ni coûts fixes, et il n'est pas indemnisé même s'il pleut. $Cf$ est alors le coût fixe par jour d'ouverture (coûts fixes annuels divisés par le nombre de jours ouverts). Le nombre de jours d'ouverture couverts s'affiche sous le profil et figure sur le devis. Par exemple, à Nice, fermer le dimanche (313 jours ouverts sur 365) fait passer la prime commerciale de 14 184 € à 11 655 € (souscription au 17/11/2026, profil par défaut).
+- Jours de fermeture hebdomadaire (facultatif, ouvert 7 jours sur 7 par défaut) : un jour de fermeture ne fait ni chiffre d'affaires ni coûts fixes, et il n'est pas indemnisé même s'il pleut. $Cf$ est alors le coût fixe par jour d'ouverture (coûts fixes annuels divisés par le nombre de jours ouverts). Le nombre de jours d'ouverture couverts s'affiche sous le profil et figure sur le devis.
+  - Pour garder les mêmes coûts fixes sur l'année, il faut donc augmenter $Cf$ quand on ferme des jours. Avec 400 € par jour sur 365 jours (146 000 € par an), un commerce fermé le dimanche (313 jours ouverts) doit saisir 146 000 / 313 ≈ 466 €.
+  - Si on garde 400 €, on suppose en plus que les coûts fixes annuels baissent, et la prime baisse trop. À Nice, fermer le dimanche en gardant 400 € fait passer la prime commerciale de 14 184 € à 11 655 € (souscription au 17/11/2026) : une partie de cette baisse vient de ces coûts annuels plus faibles, pas seulement des dimanches non couverts.
 
 > Le seuil de perte journalière s'affiche tout de suite :
 > $$pl_{\text{seuil}} = \bar{pl} \times \left(1 - \frac{Cf}{CA}\right)$$
@@ -137,7 +139,7 @@ Pourquoi la forme $\beta\,\sigma(I)$ ? C'est le principe de l'écart-type, un de
 - avec $\beta\,\sigma(I)$, le client au risque irrégulier paie plus, ce qui correspond au capital que l'assureur doit immobiliser pour lui (un test automatique le vérifie) ;
 - l'écart-type est en euros, comme la prime, donc $\beta$ se lit facilement (« 0,30 écart-type »). Avec le principe de la variance, le coefficient serait en €$^{-1}$.
 
-Ce que représente $\beta = 0{,}30$ : si les indemnités suivaient une loi normale, la prime chargée $E[I] + 0{,}30\,\sigma(I)$ serait leur 62e centile. Elle couvre aussi à peu près une erreur type d'estimation de la prime pure ($0{,}26\,\sigma$). Le choix de la valeur 0,30 vient du backtest ci-dessous.
+Ce que représente $\beta = 0{,}30$ : si les indemnités suivaient une loi normale, la prime chargée $E[I] + 0{,}30\,\sigma(I)$ serait leur 62e centile : elle serait dépassée environ quatre années sur dix. Elle couvre aussi à peu près une erreur type d'estimation de la prime pure ($0{,}26\,\sigma$). Le choix de la valeur 0,30 vient du backtest ci-dessous.
 
 Sources. Le principe de l'écart-type $H = E[S] + \rho\,\sigma(S)$ se trouve dans la littérature actuarielle, avec $\rho$, $\alpha$ ou $\theta$ à la place de $\beta$ :
 - cours ACT2060, *Calcul de la prime*, section 2.1.3 « Chargement de sécurité ». Le chargement y sert à « minimiser [le] risque d'insolvabilité » de l'assureur, et le principe de l'écart-type fait partie des six principes présentés (<https://bookdown.org/boucherjphilippe/ACT2060/calcul-de-la-prime.html>) ;
@@ -165,8 +167,6 @@ Ce qu'on en tire :
 - Limite : à Brest, où le climat est plus pluvieux et plus irrégulier, $\beta = 0{,}30$ ne suffit pas (107 %). Il faudrait $\beta \approx 1$. En pratique, $\beta$ devrait dépendre de la région, et le curseur de la barre latérale permet de l'ajuster.
 
 Ces conclusions ne dépendent pas de la correction de la pluie : sans elle, Nice donne 101 / 93 / 88 / 78 %.
-
-Autrement dit, si les indemnités annuelles suivaient une loi normale, $E[I] + 0{,}30\,\sigma(I)$ serait leur 62e centile : la prime chargée serait dépassée environ quatre années sur dix.
 
 #### Pourquoi 15 années d'historique
 La prime est estimée sur les $N$ dernières années ($N = 15$ par défaut, réglable de 5 à 30). Il faut trouver un compromis :

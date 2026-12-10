@@ -83,6 +83,10 @@ def price_contract_historical(
     """
     if not historical_precip_by_year:
         raise ValueError("Aucune année d'historique météo exploitable pour tarifer le contrat.")
+    if safety_beta < 0:
+        raise ValueError("Le chargement de sécurité β doit être positif ou nul.")
+    if not 0 <= expense_rate < 1:
+        raise ValueError("Le taux de frais doit être compris entre 0 et 100 % (exclu).")
 
     annual_indemnities = []
     annual_uninsured_results = []

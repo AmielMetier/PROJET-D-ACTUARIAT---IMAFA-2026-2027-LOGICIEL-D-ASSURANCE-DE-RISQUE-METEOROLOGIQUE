@@ -3,8 +3,8 @@ Calcule la correction de biais (quantile mapping) pour les villes du menu dérou
 
 Pour chaque ville :
 1. point de grille Open-Meteo de la ville (comme dans l'application) ;
-2. station GHCN-Daily (NCEI) la plus proche, à moins de 30 km, avec des relevés de pluie
-   complets à au moins 90 % sur 2001-2025 ;
+2. station GHCN-Daily (NCEI) la plus proche, à moins de 25 km, avec des relevés de pluie
+   complets à au moins 85 % sur 2001-2025 ;
 3. table de quantiles réanalyse / station sur 2001-2025, stockée dans data/calibration_stations.json ;
 4. validation hors échantillon : correction calée sur 2001-2013 seulement, puis comparaison des
    indemnités annuelles moyennes sur 2014-2025 (réanalyse brute, réanalyse corrigée, station).
