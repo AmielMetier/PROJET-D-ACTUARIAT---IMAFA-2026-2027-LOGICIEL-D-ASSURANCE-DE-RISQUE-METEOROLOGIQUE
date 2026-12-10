@@ -6,6 +6,7 @@ import pytest
 import pandas as pd
 from src.simulation import ClientProfile, compute_daily_impact, simulate_year
 from src.backtesting import run_retrospective_analysis
+from src.pricing import price_contract_historical
 
 
 def test_client_profile_validation():
@@ -122,3 +123,13 @@ def test_safety_loading_grows_with_risk_variability():
     assert stable["pure_premium"] == pytest.approx(volatile["pure_premium"])
     assert stable["safety_loading"] == pytest.approx(0.0)
     assert volatile["commercial_premium"] > stable["commercial_premium"]
+
+
+def test_invalid_inputs_are_refused():
+    with pytest.raises(ValueError):
+        ClientProfile(ca_max=1000, cf=0, pl_pivot=10, city="Nice", subscription_date="2026-01-01")
+    profile = ClientProfile(ca_max=1000, cf=400, pl_pivot=10, city="Nice", subscription_date="2026-01-01")
+    history = {2020: pd.Series([0.0, 8.0, 12.0]), 2021: pd.Series([0.0, 0.0, 15.0])}
+    for beta, rate in [(-0.1, 0.15), (0.3, 1.0), (0.3, -0.05)]:
+        with pytest.raises(ValueError):
+            price_contract_historical(history, profile, safety_beta=beta, expense_rate=rate)

@@ -120,7 +120,8 @@ closed_days = st.sidebar.multiselect(
     format_func=lambda d: WEEKDAYS_FR[d],
     placeholder="Ouvert 7 jours sur 7",
     help=("Un jour de fermeture ne fait ni chiffre d'affaires ni coûts fixes et n'est pas indemnisé, même s'il pleut. "
-          "Les coûts fixes s'entendent alors par jour d'ouverture (coûts fixes annuels ÷ nombre de jours ouverts)."),
+          "Les coûts fixes s'entendent alors par jour d'ouverture (coûts fixes annuels ÷ nombre de jours ouverts) : "
+          "par exemple 400 € × 365 ÷ 313 ≈ 466 € pour un commerce fermé le dimanche."),
 )
 
 profile = ClientProfile(

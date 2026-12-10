@@ -29,6 +29,8 @@ class ClientProfile:
             raise ValueError("Les jours de fermeture sont numérotés de 0 (lundi) à 6 (dimanche).")
         if len(self.closed_weekdays) == 7:
             raise ValueError("Le commerce doit être ouvert au moins un jour par semaine.")
+        if self.cf <= 0:
+            raise ValueError("Les coûts fixes Cf doivent être strictement positifs.")
         if self.ca_max <= self.cf:
             raise ValueError("Le chiffre d'affaires maximal CA doit être strictement supérieur aux coûts fixes Cf.")
         if self.pl_pivot <= 0:
