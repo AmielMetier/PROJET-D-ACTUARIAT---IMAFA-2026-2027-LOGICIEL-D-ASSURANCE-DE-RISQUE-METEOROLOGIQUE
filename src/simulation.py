@@ -81,7 +81,7 @@ CLOSED_DAY = {"f_pl": 0.0, "ca_pl": 0.0, "r_nass": 0.0, "indemnity": 0.0, "r_ass
 def open_days_count(start, days: int, profile: ClientProfile) -> int:
     """Nombre de jours d'ouverture parmi les `days` jours qui commencent le `start`."""
     dates = pd.date_range(pd.Timestamp(start), periods=days, freq="D")
-    return int((~dates.dayofweek.isin(profile.closed_weekdays)).sum())
+    return int((~dates.day_of_week.isin(profile.closed_weekdays)).sum())
 
 
 def simulate_year(precipitation_series: pd.Series, profile: ClientProfile) -> pd.DataFrame:
@@ -94,7 +94,7 @@ def simulate_year(precipitation_series: pd.Series, profile: ClientProfile) -> pd
     if profile.closed_weekdays:
         if not isinstance(precipitation_series.index, pd.DatetimeIndex):
             raise ValueError("Des jours de fermeture sont définis : la série de pluie doit être indexée par date.")
-        closed = precipitation_series.index.dayofweek.isin(profile.closed_weekdays)
+        closed = precipitation_series.index.day_of_week.isin(profile.closed_weekdays)
 
     records = []
     for i, p in enumerate(precipitation_series):
