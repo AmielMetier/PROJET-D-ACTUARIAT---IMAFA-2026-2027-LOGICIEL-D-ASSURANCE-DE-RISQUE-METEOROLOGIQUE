@@ -65,7 +65,7 @@ La barre latérale contient le profil du commerçant :
 - Date de souscription : aujourd'hui ou plus tard.
 - Jours de fermeture hebdomadaire (facultatif, ouvert 7 jours sur 7 par défaut) : un jour de fermeture ne fait ni chiffre d'affaires ni coûts fixes, et il n'est pas indemnisé même s'il pleut. $Cf$ est alors le coût fixe par jour d'ouverture (coûts fixes annuels divisés par le nombre de jours ouverts). Le nombre de jours d'ouverture couverts s'affiche sous le profil et figure sur le devis.
   - Pour garder les mêmes coûts fixes sur l'année, il faut donc augmenter $Cf$ quand on ferme des jours. Avec 400 € par jour sur 365 jours (146 000 € par an), un commerce fermé le dimanche (313 jours ouverts) doit saisir 146 000 / 313 ≈ 466 €.
-  - Si on garde 400 €, on suppose en plus que les coûts fixes annuels baissent, et la prime baisse trop. À Nice, fermer le dimanche en gardant 400 € fait passer la prime commerciale de 14 184 € à 11 655 € (souscription au 17/11/2026) : une partie de cette baisse vient de ces coûts annuels plus faibles, pas seulement des dimanches non couverts.
+  - Si on garde 400 €, on suppose en plus que les coûts fixes annuels baissent, et la prime baisse trop. À Nice, fermer le dimanche en gardant 400 € fait passer la prime commerciale de 14 184 € à 11 655 € (souscription au 17/11/2026). Une partie de cette baisse vient de ces coûts annuels plus faibles, et le reste des dimanches non couverts.
 
 > Le seuil de perte journalière s'affiche tout de suite :
 > $$pl_{\text{seuil}} = \bar{pl} \times \left(1 - \frac{Cf}{CA}\right)$$
@@ -187,7 +187,7 @@ Pour trancher, on a rejoué le contrat sur 2001-2025 avec $N$ de 5 à 30 ans, da
 Ce qu'on en tire :
 - 15 ans donne la plus petite erreur de prédiction parmi les longueurs testées, avec une prime déjà stable (environ 2 % de variation par an).
 - Au-delà, la prime ne gagne presque plus en stabilité mais suit moins bien le climat : à Brest, la sous-estimation passe de 12 % (15 ans) à 15 % (30 ans).
-- 15 et 20 ans sont proches (12,6 contre 13,0 %). On a gardé 15 ans pour mieux suivre l'évolution du climat. Le test porte sur trois villes et 25 années, c'est une justification empirique, pas une preuve générale.
+- 15 et 20 ans sont proches (12,6 contre 13,0 %). On a gardé 15 ans pour mieux suivre l'évolution du climat. Le test porte sur trois villes et 25 années : il justifie le choix, sans le prouver en général.
 
 #### Fragilité de la VaR 95 %
 La VaR 95 % (montant d'indemnités dépassé une année sur vingt) est affichée, mais on ne peut pas trop s'y fier avec 15 années d'historique :
@@ -205,7 +205,7 @@ La pluie est téléchargée au moment du calcul depuis Open-Meteo (API gratuite,
 
 Chaque série téléchargée est gardée 12 heures en mémoire, et ce cache est partagé par tous les utilisateurs de l'application en ligne. L'archive n'est mise à jour qu'une fois par jour et les années passées ne changent plus, donc les données restent à jour. Le cache évite juste de retélécharger 15 à 40 ans de pluie à chaque clic, et de dépasser la limite de requêtes du service gratuit. Rien n'est écrit sur le disque, une erreur réseau n'est jamais gardée en cache, et l'heure de récupération des données s'affiche sous chaque résultat. Dans l'onglet Tarification, on voit aussi le dernier jour de pluie disponible dans l'archive, en général une semaine avant la date du jour.
 
-- Ce ne sont pas des relevés de station au sol. Ce sont des valeurs calculées sur un point de grille d'environ 10 à 25 km de côté, le plus proche de la ville choisie. C'est pour ça que le logiciel parle de « point de grille » et pas de station.
+- Ce sont des valeurs calculées sur un point de grille d'environ 10 à 25 km de côté, le plus proche de la ville choisie, et non des relevés de station au sol. C'est pour ça que le logiciel parle de « point de grille ».
 - Les réanalyses ont tendance à lisser les fortes pluies (les orages locaux sont sous-estimés) et à compter trop de jours de pluie faible (une bruine étalée sur toute la maille).
 - Dans le modèle, toute pluie réduit le chiffre d'affaires, et seuls les jours au-delà du seuil de perte déclenchent une indemnité. Le nombre de jours pluvieux et l'intensité des épisodes comptent donc directement dans la prime. Selon la ville, le premier biais tend à sous-estimer la prime et le second peut la surestimer.
 
@@ -251,9 +251,9 @@ Chaque pluie journalière de la réanalyse est remplacée par la pluie de la sta
 
 Sur des années qu'elle n'a pas vues, la correction divise presque par deux l'erreur moyenne. On l'a comparée à une méthode plus simple, qui multiplie les indemnités par le rapport station / réanalyse observé sur 2001-2013. Les deux se valent en moyenne (13,4 % d'écart absolu moyen pour la méthode simple), mais la méthode simple ne corrige pas la pluie elle-même, ce qui est moins cohérent.
 
-- Activation ville par ville : dans 11 villes sur 25 (Brest, Caen, Cannes, Lille, Limoges, Lyon, Nantes, Poitiers, Rennes, Rouen, Tours), la correction a éloigné l'estimation de la station sur 2014-2025 (Brest passe de −13 % à +27 %, Lille de −3 % à +12 %), parce que l'écart entre les deux sources a changé d'une période à l'autre. Dans ces villes, l'interrupteur est désactivé par défaut. Il reste activé dans les 14 villes où la correction a amélioré le tarif. Ce réglage utilise la période de test elle-même : c'est une règle de prudence, pas une nouvelle validation.
+- Activation ville par ville : dans 11 villes sur 25 (Brest, Caen, Cannes, Lille, Limoges, Lyon, Nantes, Poitiers, Rennes, Rouen, Tours), la correction a éloigné l'estimation de la station sur 2014-2025 (Brest passe de −13 % à +27 %, Lille de −3 % à +12 %), parce que l'écart entre les deux sources a changé d'une période à l'autre. Dans ces villes, l'interrupteur est désactivé par défaut. Il reste activé dans les 14 villes où la correction a amélioré le tarif. Ce réglage utilise la période de test elle-même. C'est une règle de prudence, qui ne vaut pas validation.
 - Effet sur le tarif à Nice (souscription au 14/11/2026) : la prime commerciale passe de 15 875 € à 14 183 € (−10,7 %), ce qui compense l'essentiel du surcoût de 13 % mesuré face à la station.
-- Information future dans l'analyse rétrospective : la table de correction est calée une fois pour toutes sur 2001-2025, puis appliquée à toutes les années, y compris pour tarifer « a priori » une année comme 1998. La prime rétrospective utilise donc indirectement des relevés postérieurs à l'année étudiée. On l'assume : la correction ne touche que la forme de la distribution des pluies (combien de jours de bruine, quelle intensité), pas la pluie tombée l'année étudiée. Pour une rétrospective strictement a priori, il suffit de désactiver la correction.
+- Information future dans l'analyse rétrospective : la table de correction est calée une fois pour toutes sur 2001-2025, puis appliquée à toutes les années, y compris pour tarifer « a priori » une année comme 1998. La prime rétrospective utilise donc indirectement des relevés postérieurs à l'année étudiée. On l'assume : la correction ne touche que la forme de la distribution des pluies (combien de jours de bruine, quelle intensité). La pluie tombée l'année étudiée reste celle de la réanalyse. Pour une rétrospective strictement a priori, il suffit de désactiver la correction.
 - Limites : même là où elle est activée, il reste en moyenne un léger surcoût, et certaines stations sont à 15-25 km de la ville (Paris-Orly, Marseille-Marignane, Bâle-Mulhouse, la Pointe de Chassiron pour La Rochelle). L'interrupteur de la barre latérale permet toujours de comparer les deux tarifs.
 
 ---

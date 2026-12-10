@@ -313,7 +313,7 @@ with tab_retro:
     if active_calibration:
         st.caption(
             "La correction de la pluie est calée sur les relevés de 2001 à 2025 : pour une année passée, elle utilise donc "
-            "un peu d'information postérieure (la forme de la distribution des pluies, pas la pluie de l'année étudiée). "
+            "un peu d'information postérieure : la forme de la distribution des pluies. La pluie de l'année étudiée reste celle de la réanalyse. "
             "Pour une rétrospective strictement a priori, désactivez la correction dans la barre latérale."
         )
 
@@ -531,11 +531,11 @@ with tab_guide:
 
     ### Source météo et limites
     La pluie est téléchargée au moment du calcul, puis gardée 12 heures en mémoire, car l'archive n'est mise à
-    jour qu'une fois par jour. Sous chaque résultat, on voit l'heure du téléchargement et le dernier jour de
-    pluie disponible.
+    jour qu'une fois par jour. L'heure du téléchargement s'affiche sous chaque résultat, et l'onglet Tarification
+    indique aussi le dernier jour de pluie disponible.
 
     Elle vient d'Open-Meteo, qui utilise les réanalyses ERA5 / ERA5-Land. Ce sont des valeurs calculées sur un
-    point de grille d'environ 10 à 25 km, pas les relevés d'une station au sol. Les réanalyses lissent les fortes
+    point de grille d'environ 10 à 25 km, et non des relevés de station au sol. Les réanalyses lissent les fortes
     pluies et comptent trop de jours de pluie faible. Or, dans ce modèle, toute pluie réduit le chiffre
     d'affaires, donc le nombre de jours pluvieux et l'intensité des épisodes comptent directement dans la prime.
     Face à la station de Nice-aéroport sur 2001-2025, cette source compte presque deux fois plus de jours de pluie
