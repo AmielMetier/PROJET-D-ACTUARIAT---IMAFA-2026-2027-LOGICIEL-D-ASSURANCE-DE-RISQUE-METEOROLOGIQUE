@@ -24,7 +24,7 @@ L'application s'ouvre sans installation, sur ordinateur, téléphone ou tablette
 
 [https://ggg-imafa-logiciel-d-assurance-de-risque-meteorologique.streamlit.app/](https://ggg-imafa-logiciel-d-assurance-de-risque-meteorologique.streamlit.app/)
 
-<img src="../report/figures/qr_application.png" alt="QR code vers l'application en ligne" width="160">
+<img src="figures/qr_application.png" alt="QR code vers l'application en ligne" width="160">
 
 Le QR code s'ouvre avec l'appareil photo d'un téléphone. L'hébergement gratuit (Streamlit Community Cloud) met l'application en veille après quelques jours sans visite : il faut alors cliquer sur « Yes, get this app back up! » et attendre environ une minute.
 
@@ -51,7 +51,7 @@ L'application s'ouvre dans le navigateur à l'adresse `http://localhost:8501`. E
 ### 3. Utilisation pas à pas
 
 #### Étape 1 : profil du client et paramètres (barre latérale)
-<img src="../report/figures/capture_mobile.png" alt="Figure 1 : l'application sur téléphone, barre latérale repliée" width="26%" align="right">
+<img src="figures/capture_mobile.png" alt="Figure 1 : l'application sur téléphone, barre latérale repliée" width="26%" align="right">
 
 > Sur téléphone (figure 1, à droite), la barre latérale est repliée au démarrage. On l'ouvre en touchant le symbole » en haut à gauche, et on la referme en touchant à côté.
 
@@ -86,11 +86,11 @@ Plus bas, les paramètres actuariels servent aux deux onglets de calcul :
    $$P = \frac{E[I] + \beta\,\sigma(I)}{1 - \text{frais}}$$
    Avec ce principe de l'écart-type, un risque irrégulier paie plus cher qu'un risque stable de même moyenne.
 
-<p align="center"><img src="../report/figures/capture_tarification.png" alt="Onglet Tarification" width="85%"></p>
+<p align="center"><img src="figures/capture_tarification.png" alt="Onglet Tarification" width="85%"></p>
 <p align="center"><em>Figure 2 : onglet Tarification, avec le profil et les paramètres dans la barre latérale, les indicateurs et les champs du devis (client fictif).</em></p>
 3. Saisir le nom du client et la raison sociale du commerce, puis cliquer sur « Télécharger le Devis ». Le PDF contient le bloc assureur, une référence unique (`DEV-AAAAMMJJ-XXXXXX`) et la date de validité, les données du souscripteur, la garantie, le détail de la prime et une zone de signature pour chaque partie.
 
-<p align="center"><img src="../report/figures/capture_devis.png" alt="Devis PDF" width="62%"></p>
+<p align="center"><img src="figures/capture_devis.png" alt="Devis PDF" width="62%"></p>
 <p align="center"><em>Figure 3 : première page du devis PDF (client fictif).</em></p>
 
 > Si on modifie un paramètre du profil ou un paramètre actuariel après le calcul, le devis est masqué jusqu'au prochain calcul. Un devis ne peut donc pas mélanger un profil et la prime d'un autre. Le nom et la raison sociale, eux, se changent sans recalcul.
@@ -103,7 +103,7 @@ A. Une année passée $a$
 2. Cliquer sur « Lancer l'analyse rétrospective ». La prime $P_a$ n'est pas à saisir : le logiciel la calcule a priori, comme au 1er janvier de $a$, avec seulement les années précédentes et les paramètres actuariels de la barre latérale. Si l'historique disponible est plus court que celui demandé (années proches de 1940), un avertissement l'indique.
 3. Le logiciel affiche $R_{nass}$, $R_{ass}$, $P_a$, $R_{ass} - P_a$ et la conclusion (assurance favorable ou non), avec deux graphiques : le bilan de l'année en barres et l'évolution du résultat cumulé jour par jour.
 
-<p align="center"><img src="../report/figures/capture_retrospective_annee.png" alt="Analyse rétrospective sur une année" width="68%"></p>
+<p align="center"><img src="figures/capture_retrospective_annee.png" alt="Analyse rétrospective sur une année" width="68%"></p>
 <p align="center"><em>Figure 4 : analyse rétrospective de 1998 à Nice, avec la prime calculée a priori, les résultats réels et la conclusion.</em></p>
 
 B. Sur plusieurs années
@@ -115,7 +115,7 @@ B. Sur plusieurs années
    - un graphique prime contre indemnités année par année, et le tableau détaillé ;
    - un graphique avec deux courbes : le résultat annuel sans assurance ($R_{nass}$) et avec assurance, net de la prime ($R_{ass} - P_a$). La zone entre les courbes est verte les années où l'assurance a amélioré le résultat. En dessous, le logiciel compare la moyenne, la pire année et l'écart-type des deux résultats. À Nice sur 2001-2025, l'assurance coûte en moyenne 2 802 € par an (180 875 € contre 178 073 €). En échange, la pire année passe de 161 738 € à 164 037 € et l'écart-type du résultat baisse d'un tiers (10 542 € contre 7 052 €) : le client paie pour avoir un résultat plus stable. Pour regarder 15 à 20 ans seulement, il suffit de réduire la plage.
 
-<p align="center"><img src="../report/figures/capture_retrospective_plusieurs_annees.png" alt="Analyse rétrospective sur plusieurs années" width="88%"></p>
+<p align="center"><img src="figures/capture_retrospective_plusieurs_annees.png" alt="Analyse rétrospective sur plusieurs années" width="88%"></p>
 <p align="center"><em>Figure 5 : analyse sur 2001-2025, avec le ratio sinistres / primes et les années favorables au client en vert.</em></p>
 
 > Les résultats restent affichés tant que les paramètres qui les influencent ne changent pas : on peut changer d'onglet ou remplir le devis sans les perdre. Si un paramètre change, un message demande de relancer l'analyse.
@@ -224,7 +224,7 @@ Pour mesurer ces biais, on a comparé les données du logiciel aux relevés de l
 | Prime commerciale | 15 196 € | 13 494 € | 13 463 € | +13 % | 0 % |
 | Résultat annuel non assuré | 168 071 € | 180 875 € | 180 972 € | −7 % | 0 % |
 
-<p align="center"><img src="../report/figures/comparaison_station_nice.png" alt="Indemnités annuelles et nombre de jours de pluie selon la source" width="100%"></p>
+<p align="center"><img src="figures/comparaison_station_nice.png" alt="Indemnités annuelles et nombre de jours de pluie selon la source" width="100%"></p>
 <p align="center"><em>Figure 6 : Nice, 2001-2025, indemnités annuelles et jours de pluie selon la source (réanalyse ou station).</em></p>
 
 Ce qu'on en tire :
