@@ -43,6 +43,15 @@ Analyse rétrospective sur plusieurs années : ratio sinistres / primes, et ann�
 - Lucas Diguet
 - Gabriel Ferré
 
+### Répartition du travail
+- Amiel Metier et Tahitoa Senis : base du projet (modèle du commerçant, calcul des indemnités, tarification et analyse rétrospective). Amiel s'est ensuite occupé des finitions : relecture, cohérence entre le code, le README et le guide, corrections avant le rendu.
+- Tahitoa Senis : toute l'application Streamlit et sa mise en ligne.
+- Nicolas Muratore : backtests sur 2001-2025, choix de β et de la longueur d'historique, étude de la VaR 95 % et de ses limites.
+- Lucas Diguet : données météo et correction de la pluie par les stations au sol (calibration, comparaison avec les relevés).
+- Gabriel Ferré : notebook, tests, exemple de Nice en 1998 et rédaction du guide utilisateur.
+
+On s'est aidés d'une IA pour la partie graphique (mise en forme de l'application, graphiques) et pour la génération du devis en PDF. Ce n'était pas le cœur du sujet ; le modèle, la tarification et l'analyse ont été faits par l'équipe.
+
 ---
 
 ## Présentation du projet
@@ -91,7 +100,7 @@ avec $\beta$ le coefficient de chargement de sécurité (0,30 par défaut) et $\
 
 On a choisi $\beta = 0{,}30$ après un backtest sur 2001-2025. Sans chargement, le produit aurait perdu de l'argent à Nice, Brest et Strasbourg. Avec 0,30, il est rentable à Nice et Strasbourg, pour un chargement de 6 à 10 % de la prime pure. La VaR 95 % des indemnités est seulement indicative : estimée sur 15 années, elle est peu fiable et n'entre pas dans la prime.
 
-Les 15 ans d'historique viennent du même test. C'est la longueur qui prédit le mieux les indemnités des années suivantes (erreur moyenne de 12,6 %, contre 17,5 % avec 5 ans et 13,6 % avec 30 ans), et la prime reste stable. Le détail est dans la section 4 du [guide](docs/USER_GUIDE.md).
+Les 15 ans d'historique viennent du même test. C'est la longueur qui prédit le mieux les indemnités des années suivantes (erreur moyenne de 12,6 %, contre 17,5 % avec 5 ans et 13,6 % avec 30 ans), et la prime reste stable. Limite : $\beta$ et les 15 ans ont été choisis sur 2001-2025, les mêmes années qui servent à les juger, donc ces résultats sont probablement un peu optimistes. Pour une validation propre, il faudrait choisir $\beta$ et $N$ sur une période plus ancienne (par exemple 1971-2000), puis les tester sur 2001-2025. Le détail est dans la section 4 du [guide](docs/USER_GUIDE.md).
 
 ### 5. Analyse rétrospective
 Pour une année passée $a$, la prime $P_a$ est calculée a priori, comme si on était le 1er janvier de $a$, avec uniquement les années précédentes. On la compare ensuite à ce qui s'est réellement passé pendant $a$ : s'assurer a été favorable si les indemnités reçues dépassent $P_a$.
