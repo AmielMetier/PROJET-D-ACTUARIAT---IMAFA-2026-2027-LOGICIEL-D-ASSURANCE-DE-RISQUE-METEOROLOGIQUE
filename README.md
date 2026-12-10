@@ -9,7 +9,7 @@ Enseignant : Marius AKRE
 
 L'application s'ouvre dans un navigateur, sur ordinateur ou sur téléphone, sans rien installer. Le QR code ci-dessous mène à la même adresse :
 
-<img src="report/figures/qr_application.png" alt="QR code vers l'application en ligne" width="180">
+<img src="docs/figures/qr_application.png" alt="QR code vers l'application en ligne" width="180">
 
 > L'hébergement gratuit (Streamlit Community Cloud) met l'application en veille après quelques jours sans visite. Il faut alors cliquer sur « Yes, get this app back up! » et attendre environ une minute.
 
@@ -19,22 +19,22 @@ Les captures ont été faites avec un client fictif (Camille Exemple, SARL Glaci
 
 Tarification et devis : le profil du commerce et les paramètres actuariels se règlent dans la barre latérale, et la prime est calculée sur la météo réelle.
 
-<img src="report/figures/capture_tarification.png" alt="Onglet Tarification : prime pure, écart-type, VaR 95 %, prime commerciale et champs du devis" width="100%">
+<img src="docs/figures/capture_tarification.png" alt="Onglet Tarification : prime pure, écart-type, VaR 95 %, prime commerciale et champs du devis" width="100%">
 
 <table>
 <tr>
-<td width="62%">Devis PDF téléchargé depuis l'application<br><img src="report/figures/capture_devis.png" alt="Devis PDF : souscripteur, garantie, détail de la prime et zone de signature" width="100%"></td>
-<td width="38%">Sur téléphone (barre latérale repliée)<br><img src="report/figures/capture_mobile.png" alt="Application affichée sur un écran de téléphone" width="100%"></td>
+<td width="62%">Devis PDF téléchargé depuis l'application<br><img src="docs/figures/capture_devis.png" alt="Devis PDF : souscripteur, garantie, détail de la prime et zone de signature" width="100%"></td>
+<td width="38%">Sur téléphone (barre latérale repliée)<br><img src="docs/figures/capture_mobile.png" alt="Application affichée sur un écran de téléphone" width="100%"></td>
 </tr>
 </table>
 
 Analyse rétrospective sur une année : prime calculée a priori au 1er janvier 1998, puis résultats réels de l'année.
 
-<img src="report/figures/capture_retrospective_annee.png" alt="Analyse rétrospective de 1998 : prime a priori, résultats assuré et non assuré, graphiques" width="100%">
+<img src="docs/figures/capture_retrospective_annee.png" alt="Analyse rétrospective de 1998 : prime a priori, résultats assuré et non assuré, graphiques" width="100%">
 
 Analyse rétrospective sur plusieurs années : ratio sinistres / primes, et années favorables au client en vert.
 
-<img src="report/figures/capture_retrospective_plusieurs_annees.png" alt="Analyse sur 2001-2025 : ratio sinistres / primes, part des années favorables, graphique prime contre indemnités" width="100%">
+<img src="docs/figures/capture_retrospective_plusieurs_annees.png" alt="Analyse sur 2001-2025 : ratio sinistres / primes, part des années favorables, graphique prime contre indemnités" width="100%">
 
 ## Équipe
 - Amiel Metier
@@ -124,12 +124,12 @@ Pour une année passée $a$, la prime $P_a$ est calculée a priori, comme si on 
 │   └── calibration_stations.json # Tables de correction des 25 villes calées
 ├── docs/
 │   ├── USER_GUIDE.md      # Manuel d'utilisation
-│   └── USER_GUIDE.pdf     # Version PDF du manuel
+│   ├── USER_GUIDE.pdf     # Version PDF du manuel
+│   └── figures/           # Captures d'écran, QR code et figures
 ├── scripts/
 │   ├── generer_guide_pdf.py     # Génère docs/USER_GUIDE.pdf
 │   ├── comparaison_station.py   # Compare Open-Meteo à la station Nice-aéroport (NCEI)
 │   └── calibrer_correction.py   # Calcule les tables de correction des villes du menu
-├── report/figures/        # Captures d'écran, QR code et figures
 ├── PROJET-ACTUARIAT- LOGICIEL D ASSURANCE DE RISQUE METEOROLOGIQUE.pdf # Sujet
 ├── requirements.txt       # Dépendances de l'application, des tests et du notebook
 ├── requirements-dev.txt   # Outils pour régénérer le guide PDF

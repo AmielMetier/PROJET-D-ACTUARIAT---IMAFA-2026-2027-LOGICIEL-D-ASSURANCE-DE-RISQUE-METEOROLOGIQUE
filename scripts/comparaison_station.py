@@ -5,7 +5,7 @@ de la ville) aux relevés d'une station au sol (NCEI, réseau GHCN-Daily), puis 
 Usage, depuis la racine du projet :
     python scripts/comparaison_station.py
 
-Sorties : un tableau dans le terminal et la figure report/figures/comparaison_station_nice.png.
+Sorties : un tableau dans le terminal et la figure docs/figures/comparaison_station_nice.png.
 La station comparée est celle qui sert au calage de la correction (data/calibration_stations.json),
 pour que comparaison et correction portent toujours sur les mêmes relevés.
 """
@@ -150,7 +150,7 @@ def main():
         ax.spines[["top", "right"]].set_visible(False)
     fig.suptitle(f"Nice, {common[0]}-{common[-1]} : réanalyse Open-Meteo contre station au sol", fontweight="bold")
     fig.tight_layout()
-    out = ROOT / "report" / "figures" / "comparaison_station_nice.png"
+    out = ROOT / "docs" / "figures" / "comparaison_station_nice.png"
     fig.savefig(out, dpi=130)
     print(f"Figure enregistrée : {out.relative_to(ROOT)}")
 
