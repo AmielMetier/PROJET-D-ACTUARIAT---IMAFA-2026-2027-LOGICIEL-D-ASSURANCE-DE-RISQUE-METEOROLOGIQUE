@@ -3,6 +3,7 @@
 from datetime import datetime
 
 import pytest
+import pandas as pd
 
 from src import weather_api, weather_cache
 
@@ -63,3 +64,12 @@ def test_cache_expires_after_a_few_hours():
 def test_fetched_label_is_readable():
     label = weather_cache.fetched_label(datetime(2026, 11, 16, 14, 5, tzinfo=weather_cache.PARIS))
     assert label == "Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 12 h en cache)."
+
+
+def test_last_data_label_ignores_missing_days():
+    df = pd.DataFrame({
+        "date": pd.to_datetime(["2026-12-01", "2026-12-02", "2026-12-03"]),
+        "precipitation": [1.0, 0.0, 0.0],
+        "missing": [False, False, True],
+    })
+    assert weather_cache.last_data_label(df) == "Dernier jour de pluie disponible : 02/12/2026."

@@ -95,7 +95,7 @@ def build_html():
     for i, formula in enumerate(formulas):
         body = body.replace(f"@@MATH{i}@@", formula.replace("&", "&amp;").replace("<", "&lt;"))
     return f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<title>Manuel d'utilisation — Logiciel d'assurance de risque météorologique</title>
+<title>Manuel d'utilisation · Logiciel d'assurance de risque météorologique</title>
 <link rel="stylesheet" href="{KATEX}/katex.min.css">
 <script src="{KATEX}/katex.min.js"></script>
 <script src="{KATEX}/contrib/auto-render.min.js"></script>
@@ -129,7 +129,7 @@ def main():
                 header_template="<span></span>",
                 footer_template=(
                     "<div style='font-size:8px;color:#888;width:100%;text-align:center;'>"
-                    "Logiciel d'assurance de risque météorologique — Manuel d'utilisation — "
+                    "Logiciel d'assurance de risque météorologique · Manuel d'utilisation · "
                     "page <span class='pageNumber'></span> / <span class='totalPages'></span></div>"
                 ),
                 margin={"top": "18mm", "bottom": "20mm", "left": "16mm", "right": "16mm"},

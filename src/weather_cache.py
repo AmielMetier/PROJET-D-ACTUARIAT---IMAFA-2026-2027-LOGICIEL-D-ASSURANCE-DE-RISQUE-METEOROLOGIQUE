@@ -34,6 +34,14 @@ def fetch_precipitation_cached(latitude: float, longitude: float,
     return df, datetime.now(PARIS)
 
 
+def last_data_label(df: pd.DataFrame) -> str:
+    """« Dernier jour de pluie disponible : 03/12/2026. » (dernier jour avec une valeur dans la série)"""
+    known = df.loc[~df["missing"], "date"] if "missing" in df else df["date"]
+    if known.empty:
+        return ""
+    return f"Dernier jour de pluie disponible : {known.max():%d/%m/%Y}."
+
+
 def fetched_label(fetched_at: datetime) -> str:
     """« Données météo récupérées le 16/11/2026 à 14 h 05 (gardées 12 h en cache). »"""
     return (f"Données météo récupérées le {fetched_at:%d/%m/%Y} à {fetched_at:%H} h {fetched_at:%M} "

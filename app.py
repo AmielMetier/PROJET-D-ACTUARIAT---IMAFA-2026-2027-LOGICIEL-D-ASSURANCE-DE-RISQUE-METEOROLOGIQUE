@@ -16,7 +16,7 @@ from src.visualisations import (
 )
 from src.pdf_generator import generate_devis_pdf, make_quote_ref
 from src.weather_api import get_coordinates, WeatherAPIError
-from src.weather_cache import fetch_precipitation_cached, fetched_label
+from src.weather_cache import fetch_precipitation_cached, fetched_label, last_data_label
 from src.formatting import fmt_eur, fmt_num, fmt_pct
 from src.cities import CITY_CHOICES
 from src.bias_correction import find_calibration, correct_dataframe
@@ -238,7 +238,7 @@ with tab_pricing:
                     "coords": (lat, lon),
                     "history_label": f"{first_p['start']:%d/%m/%Y} au {last_p['end']:%d/%m/%Y} ({len(periods)} années)",
                     "correction": source_note(active_calibration),
-                    "fetched": fetched_label(fetched_at),
+                    "fetched": f"{fetched_label(fetched_at)} {last_data_label(raw)}",
                     "missing_days": sum(p["missing_days"] for p in periods.values()),
                 }
             except (WeatherAPIError, ValueError) as e:
@@ -254,8 +254,8 @@ with tab_pricing:
         res = pricing["res"]
         st.divider()
         st.caption(
-            f"Couverture du **{sub_date:%d/%m/%Y}** au **{coverage_end(sub_date):%d/%m/%Y}** — "
-            f"tarif établi sur les périodes équivalentes du {pricing['history_label']}, "
+            f"Couverture du **{sub_date:%d/%m/%Y}** au **{coverage_end(sub_date):%d/%m/%Y}**. Le "
+            f"tarif est établi sur les périodes équivalentes du {pricing['history_label']}, "
             f"au point de grille de {pricing['station']}. {pricing['correction']} {pricing['fetched']}"
         )
         if res["n_years"] < hist_years:
@@ -309,6 +309,12 @@ with tab_retro:
         f"(avec les {hist_years} années précédentes uniquement, β = {fmt_num(safety_beta)}, frais {fmt_pct(expense_rate)}), "
         "puis la compare à ce qui s'est réellement passé pendant l'année."
     )
+    if active_calibration:
+        st.caption(
+            "La correction de la pluie est calée sur les relevés de 2001 à 2025 : pour une année passée, elle utilise donc "
+            "un peu d'information postérieure (la forme de la distribution des pluies, pas la pluie de l'année étudiée). "
+            "Pour une rétrospective strictement a priori, désactivez la correction dans la barre latérale."
+        )
 
     # --- A. Une année ---
     st.markdown("#### A. Une année passée")
@@ -451,7 +457,7 @@ with tab_retro:
         st.info("Les paramètres ont changé depuis la dernière analyse : relancez-la pour mettre à jour les résultats.")
     elif multi:
         summary, table = multi["backtest"]["summary"], multi["backtest"]["table"]
-        st.caption(f"Point de grille météo : {multi['station']} — {summary['n_years']} années rejouées. "
+        st.caption(f"Point de grille météo : {multi['station']}, {summary['n_years']} années rejouées. "
                    f"{multi['correction']} {multi['fetched']}")
         short_history = table[table["annees_historique"] < hist_years]
         if not short_history.empty:
@@ -499,42 +505,44 @@ with tab_retro:
 with tab_guide:
     st.subheader("Guide et modèle")
     st.markdown("""
-    ### Modèle mathématique
+    ### Modèle
     Pour chaque jour $t$ :
     - $CA_t^{pl} = f_t^{pl} \\times CA$, avec $f_t^{pl} = \\frac{\\overline{pl} - pl_t}{\\overline{pl}}$ (0 au-delà du pivot, 1 sans pluie)
     - $R_t^{pl} = CA_t^{pl} - Cf$
-    - Indemnité : $I_t = \\max(0, -R_t^{pl})$, ce qui garantit un résultat journalier $\\geq 0$
-    - Jours de fermeture (optionnels) : ni chiffre d'affaires, ni coûts fixes, ni indemnité ; $Cf$ est alors le
+    - indemnité : $I_t = \\max(0, -R_t^{pl})$, ce qui garantit un résultat journalier $\\geq 0$
+    - jours de fermeture (facultatifs) : ni chiffre d'affaires, ni coûts fixes, ni indemnité, et $Cf$ est alors le
       coût fixe par jour d'ouverture
-    - Seuil critique : $pl_{seuil} = \\overline{pl} \\left(1 - \\frac{Cf}{CA}\\right)$
+    - seuil de perte : $pl_{seuil} = \\overline{pl} \\left(1 - \\frac{Cf}{CA}\\right)$
 
     ### Tarification
-    - Indemnité annuelle $I = \\sum_t I_t$, rejouée sur les N années d'historique.
+    - On rejoue l'indemnité annuelle $I = \\sum_t I_t$ sur les N années d'historique.
     - Prime commerciale $= \\dfrac{E[I] + \\beta \\, \\sigma(I)}{1 - \\text{frais}}$ (principe de l'écart-type).
 
-    ### Navigation
-    1. **Barre latérale** : profil du commerce (ville, CA max, coûts fixes, pluie pivot, date de souscription,
-       jours de fermeture)
-       et paramètres actuariels (historique, β, frais). La localité météo retenue s'affiche sous la ville.
-    2. **Tarification** : la prime couvre les 365 jours à partir de la date de souscription ; elle est estimée sur les
-       mêmes périodes des années passées. Renseignez le nom et la raison sociale, puis téléchargez le devis PDF.
-    3. **Analyse rétrospective** : une année passée *a* (prime calculée au 1er janvier de *a* avec les seules années
-       antérieures), ou une plage d'années (ratio sinistres / primes, part des années favorables).
+    ### Utilisation
+    1. Barre latérale : le profil du commerce (ville, CA max, coûts fixes, pluie pivot, date de souscription,
+       jours de fermeture) et les paramètres actuariels (historique, β, frais). La localité météo retenue
+       s'affiche sous la ville.
+    2. Tarification : la prime couvre les 365 jours qui suivent la souscription, et elle est estimée sur les
+       mêmes périodes des années passées. Il suffit ensuite de saisir le nom et la raison sociale pour
+       télécharger le devis PDF.
+    3. Analyse rétrospective : une année passée *a* (prime calculée au 1er janvier de *a* avec uniquement les
+       années précédentes), ou une plage d'années (ratio sinistres / primes, part des années favorables).
 
     ### Source météo et limites
-    Les précipitations sont téléchargées au moment du calcul puis gardées 12 heures en mémoire (l'archive n'est mise
-    à jour qu'une fois par jour) ; l'heure de récupération est indiquée sous chaque résultat.
+    La pluie est téléchargée au moment du calcul, puis gardée 12 heures en mémoire, car l'archive n'est mise à
+    jour qu'une fois par jour. Sous chaque résultat, on voit l'heure du téléchargement et le dernier jour de
+    pluie disponible.
 
-    Elles viennent d'Open-Meteo, qui s'appuie sur les **réanalyses ERA5 / ERA5-Land** : des valeurs
-    calculées sur un **point de grille** d'environ 10 à 25 km, et non les relevés d'une station au sol. Les réanalyses
-    ont tendance à **lisser les fortes pluies** et à compter **trop de jours de pluie faible**. Dans ce modèle, toute
-    pluie réduit le chiffre d'affaires : le nombre de jours pluvieux et l'intensité des épisodes pèsent donc
-    directement sur la prime. Comparée à la station de Nice-aéroport sur 2001-2025, cette source compte presque deux fois
-    plus de jours de pluie et donne une prime **environ 13 % plus élevée** ; l'ordre des bonnes et mauvaises années est
-    en revanche bien respecté (corrélation de 0,87).
+    Elle vient d'Open-Meteo, qui utilise les réanalyses ERA5 / ERA5-Land. Ce sont des valeurs calculées sur un
+    point de grille d'environ 10 à 25 km, pas les relevés d'une station au sol. Les réanalyses lissent les fortes
+    pluies et comptent trop de jours de pluie faible. Or, dans ce modèle, toute pluie réduit le chiffre
+    d'affaires, donc le nombre de jours pluvieux et l'intensité des épisodes comptent directement dans la prime.
+    Face à la station de Nice-aéroport sur 2001-2025, cette source compte presque deux fois plus de jours de pluie
+    et donne une prime environ 13 % plus élevée. Les bonnes et les mauvaises années restent les mêmes
+    (corrélation de 0,87).
 
-    **Correction** : la pluie peut être recalée sur la station au sol la plus proche par la méthode des quantiles
-    (25 villes du menu). Testée sur 2014-2025 avec un calage sur 2001-2013, elle divise presque par deux l'écart moyen
-    des indemnités avec les stations (de 24 % à 13 %). Elle est activée par défaut dans les 14 villes où elle a amélioré
-    le tarif, désactivée dans les 11 autres. Détails dans la section 5 du guide.
+    Correction : la pluie peut être recalée sur la station au sol la plus proche par la méthode des quantiles
+    (25 villes du menu). Calée sur 2001-2013 et testée sur 2014-2025, elle divise presque par deux l'écart moyen
+    des indemnités avec les stations (de 24 % à 13 %). Elle est activée par défaut dans les 14 villes où elle a
+    amélioré le tarif, et désactivée dans les 11 autres. Le détail est dans la section 5 du guide.
     """)
